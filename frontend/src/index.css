@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kiaan-black: #0A0A0A;
+  --kiaan-charcoal: #1C1C1C;
+  --kiaan-gold: #D4AF37;
+  --kiaan-gold-dark: #8C6A16;
+  --kiaan-ivory: #F5F1E6;
+  --kiaan-silver: #A6A6A6;
+}
+
+@layer base {
+  html {
+    background-color: #0A0A0A;
+    color: #F5F1E6;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #0A0A0A;
+    color: #F5F1E6;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.35);
+    color: #F5F1E6;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom sleek dark-gold scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8C6A16;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Metallic gold text treatment */
+.text-gold-metallic {
+  background: linear-gradient(135deg, #F5F1E6 0%, #D4AF37 45%, #8C6A16 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Smoky glass + white/gold light wave effect on DISCIPLINE. */
+.text-discipline-glass {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #D4AF37 0%,
+    #A6811C 11%,
+    rgba(245, 241, 230, 0.12) 25%,
+    rgba(245, 241, 230, 0.28) 36%,
+    #FFFFFF 50%,
+    rgba(245, 241, 230, 0.48) 62%,
+    rgba(245, 241, 230, 0.1) 75%,
+    #A6811C 89%,
+    #D4AF37 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: kiaan-discipline-wave 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes kiaan-discipline-wave {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Subtle gold hairline border card */
+.kiaan-card {
+  position: relative;
+  background-color: #1C1C1C;
+  border: 1px solid rgba(140, 106, 22, 0.35);
+  transition: border-color 0.25s ease;
+}
+
+/* Lenis smooth scroll base */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

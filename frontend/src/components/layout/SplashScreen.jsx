@@ -31,6 +31,9 @@ export default function SplashScreen({ onComplete }) {
       return undefined;
     }
 
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const start = performance.now();
     const duration = 2300;
     let rafId;
@@ -47,6 +50,7 @@ export default function SplashScreen({ onComplete }) {
     const timer = setTimeout(dismiss, 2550);
 
     return () => {
+      document.body.style.overflow = prevOverflow;
       cancelAnimationFrame(rafId);
       clearTimeout(timer);
     };

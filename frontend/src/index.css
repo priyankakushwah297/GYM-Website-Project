@@ -98,6 +98,35 @@
   }
 }
 
+/* Continuous horizontal discipline marquee ticker */
+.kiaan-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kiaan-marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.kiaan-why-track {
+  display: flex;
+  width: max-content;
+  animation: kiaan-marquee-scroll 36s linear infinite;
+  will-change: transform;
+}
+
+.kiaan-marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(212, 175, 55, 0.72);
+}
+
+@keyframes kiaan-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 /* Subtle gold hairline border card */
 .kiaan-card {
   position: relative;

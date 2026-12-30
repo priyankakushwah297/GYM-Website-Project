@@ -43,6 +43,20 @@ export default function ProgramsSection({ onSelectProgram }) {
     return () => clearInterval(timer);
   }, [modalProgram]);
 
+  useEffect(() => {
+    if (!modalProgram) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setModalProgram(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [modalProgram]);
+
   const goPrev = () => {
     setActiveIndex((prev) => (prev - 1 + PROGRAMS.length) % PROGRAMS.length);
   };
@@ -60,7 +74,7 @@ export default function ProgramsSection({ onSelectProgram }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT COLUMN: Horizontal Auto-Scrolling Carousel with Gold Pill + Dot Indicators */}
           <Reveal className="lg:col-span-6">
-            <div className="relative h-[360px] sm:h-[460px] lg:h-[540px] w-full overflow-hidden rounded-xl border border-kiaan-gold-dark/45 bg-kiaan-black shadow-card-dark group">
+            <div className="relative h-[250px] sm:h-[400px] lg:h-[520px] w-full overflow-hidden rounded-xl border border-kiaan-gold-dark/45 bg-kiaan-black shadow-card-dark group">
               <motion.div
                 className="flex h-full w-full"
                 animate={{ x: `-${activeIndex * 100}%` }}
@@ -80,12 +94,12 @@ export default function ProgramsSection({ onSelectProgram }) {
               {/* Subtle bottom & top vignette */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-kiaan-black/85 via-transparent to-kiaan-black/20" />
 
-              {/* Left / Right Subtle Arrow Controls on hover */}
+              {/* Left / Right Arrow Controls (visible on touch, hover-revealed on desktop) */}
               <button
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous training program"
-                className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-kiaan-gold/50 bg-kiaan-black/75 text-kiaan-ivory opacity-0 group-hover:opacity-100 hover:bg-kiaan-gold hover:text-kiaan-black transition-all"
+                className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-kiaan-gold/50 bg-kiaan-black/75 text-kiaan-ivory opacity-90 lg:opacity-0 lg:group-hover:opacity-100 hover:bg-kiaan-gold hover:text-kiaan-black transition-all"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -93,7 +107,7 @@ export default function ProgramsSection({ onSelectProgram }) {
                 type="button"
                 onClick={goNext}
                 aria-label="Next training program"
-                className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-kiaan-gold/50 bg-kiaan-black/75 text-kiaan-ivory opacity-0 group-hover:opacity-100 hover:bg-kiaan-gold hover:text-kiaan-black transition-all"
+                className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-kiaan-gold/50 bg-kiaan-black/75 text-kiaan-ivory opacity-90 lg:opacity-0 lg:group-hover:opacity-100 hover:bg-kiaan-gold hover:text-kiaan-black transition-all"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -237,20 +251,21 @@ export default function ProgramsSection({ onSelectProgram }) {
             role="dialog"
             aria-modal="true"
             aria-label={modalProgram.name}
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setModalProgram(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-kiaan-black/90 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-kiaan-black/90 p-3 sm:p-4 backdrop-blur-md overflow-y-auto"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl overflow-hidden rounded-sm border border-kiaan-gold/60 bg-kiaan-charcoal shadow-card-dark"
+              className="w-full max-w-xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-sm border border-kiaan-gold/60 bg-kiaan-charcoal shadow-card-dark"
             >
-              <div className="relative h-56">
+              <div className="relative h-44 sm:h-56 shrink-0">
                 <img
                   src={modalProgram.image}
                   alt={modalProgram.alt}

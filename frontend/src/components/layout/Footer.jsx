@@ -64,7 +64,7 @@ export default function Footer() {
                   to="/login"
                   className="text-sm text-kiaan-silver hover:text-kiaan-gold transition-colors"
                 >
-                  Member Login
+                  Login
                 </Link>
               </li>
             </ul>
@@ -119,11 +119,11 @@ export default function Footer() {
                   {CONTACT_INFO.phoneDisplay}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-center gap-2.5 min-w-0">
                 <Mail className="h-4 w-4 text-kiaan-gold shrink-0" />
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
-                  className="hover:text-kiaan-gold transition-colors"
+                  className="break-all hover:text-kiaan-gold transition-colors"
                 >
                   {CONTACT_INFO.email}
                 </a>

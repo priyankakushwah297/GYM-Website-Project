@@ -32,8 +32,13 @@ export default function Navbar({ onJoinClick }) {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    if (mobileOpen) window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileOpen]);
 
@@ -120,13 +125,15 @@ export default function Navbar({ onJoinClick }) {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-3">
-          <Link
-            to="/login"
-            className="hidden sm:inline-flex text-xs font-heading uppercase tracking-[0.16em] text-kiaan-silver hover:text-kiaan-gold transition-colors px-2 py-1"
+        <div className="flex items-center gap-2.5">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => navigate('/login')}
+            className="hidden sm:inline-flex"
           >
-            Member Login
-          </Link>
+            Login
+          </Button>
           <Button size="sm" onClick={handleJoin} className="hidden sm:inline-flex">
             Join Now
           </Button>
@@ -146,11 +153,12 @@ export default function Navbar({ onJoinClick }) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="xl:hidden overflow-hidden border-t border-kiaan-gold-dark/40 bg-kiaan-black/98 backdrop-blur-lg"
+            className="xl:hidden max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-t border-kiaan-gold-dark/40 bg-kiaan-black/98 backdrop-blur-lg"
           >
             <nav
               aria-label="Mobile navigation"
@@ -173,13 +181,16 @@ export default function Navbar({ onJoinClick }) {
                 <Button onClick={handleJoin} className="w-full">
                   Join Now
                 </Button>
-                <Link
-                  to="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex w-full items-center justify-center rounded-sm border border-kiaan-gold-dark/60 px-6 py-3 text-xs font-heading uppercase tracking-[0.18em] text-kiaan-ivory hover:border-kiaan-gold hover:text-kiaan-gold transition-colors"
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    navigate('/login');
+                  }}
+                  className="w-full"
                 >
-                  Member Login
-                </Link>
+                  Login
+                </Button>
               </div>
             </nav>
           </motion.div>

@@ -93,7 +93,7 @@ export default function GallerySection({ onOpenLightbox }) {
                     className={`h-full w-full ${focalClass} transition-transform duration-700 group-hover:scale-105`}
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-kiaan-black/90 via-kiaan-black/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
-                  <div className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-sm border border-kiaan-gold/60 bg-kiaan-black/80 text-kiaan-gold opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-sm border border-kiaan-gold/60 bg-kiaan-black/80 text-kiaan-gold opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                     <Expand className="h-4 w-4" />
                   </div>
                   <div className="absolute bottom-4 left-4 right-4">

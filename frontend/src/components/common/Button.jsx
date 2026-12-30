@@ -11,7 +11,7 @@ export default function Button({
 
   const variants = {
     primary:
-      'bg-kiaan-gold text-kiaan-black hover:bg-[#e5c24f] hover:shadow-gold-glow active:scale-[0.98]',
+      'border border-kiaan-gold bg-kiaan-gold text-kiaan-black hover:bg-[#e5c24f] hover:border-[#e5c24f] hover:shadow-gold-glow active:scale-[0.98]',
     outline:
       'border border-kiaan-gold/70 text-kiaan-ivory bg-transparent hover:bg-kiaan-gold/10 hover:border-kiaan-gold hover:text-kiaan-gold hover:shadow-gold-soft',
     ghost:
@@ -21,9 +21,9 @@ export default function Button({
   };
 
   const sizes = {
-    sm: 'px-4 py-2 text-xs rounded-sm',
-    md: 'px-6 py-3 text-sm rounded-sm',
-    lg: 'px-8 py-4 text-sm md:text-base rounded-sm',
+    sm: 'px-4 py-2 text-xs rounded-sm min-h-[36px]',
+    md: 'px-6 py-3 text-sm rounded-sm min-h-[44px]',
+    lg: 'px-8 py-4 text-sm md:text-base rounded-sm min-h-[48px]',
   };
 
   return (

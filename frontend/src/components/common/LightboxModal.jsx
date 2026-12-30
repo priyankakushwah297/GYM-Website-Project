@@ -13,6 +13,9 @@ export default function LightboxModal({
 
   useEffect(() => {
     if (!isOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight' && items.length > 1) {
@@ -23,7 +26,10 @@ export default function LightboxModal({
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isOpen, activeIndex, items, onClose, onChangeIndex]);
 
   return (
@@ -33,10 +39,11 @@ export default function LightboxModal({
           role="dialog"
           aria-modal="true"
           aria-label={current.title || 'Facility image preview'}
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-kiaan-black/95 p-4 sm:p-8 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-kiaan-black/95 p-3 sm:p-8 backdrop-blur-md overflow-y-auto"
           onClick={onClose}
         >
           <motion.div
@@ -44,7 +51,7 @@ export default function LightboxModal({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.94, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="relative w-full max-w-5xl"
+            className="relative w-full max-w-5xl max-h-[92dvh] overflow-y-auto overscroll-contain"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between gap-4">

@@ -39,7 +39,7 @@ export default function FacilitiesSection({ onOpenLightbox }) {
         {/* Main Cinematic Spotlight */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-8">
-            <div className="relative h-[320px] sm:h-[440px] lg:h-[500px] overflow-hidden rounded-sm border border-kiaan-gold-dark/55 bg-kiaan-charcoal group">
+            <div className="relative h-[240px] sm:h-[400px] lg:h-[500px] overflow-hidden rounded-sm border border-kiaan-gold-dark/55 bg-kiaan-charcoal group">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={active.id}
@@ -77,7 +77,7 @@ export default function FacilitiesSection({ onOpenLightbox }) {
             </div>
           </div>
 
-          <div className="lg:col-span-4 flex flex-col justify-between rounded-sm border border-kiaan-gold-dark/45 bg-kiaan-charcoal p-6 sm:p-8">
+          <div className="lg:col-span-4 flex flex-col justify-between rounded-sm border border-kiaan-gold-dark/45 bg-kiaan-charcoal p-5 sm:p-8">
             <div>
               <span className="text-xs font-heading uppercase tracking-[0.24em] text-kiaan-gold">
                 Zone 0{selectedIdx + 1} / 0{FACILITIES.length}

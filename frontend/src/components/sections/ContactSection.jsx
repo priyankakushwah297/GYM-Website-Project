@@ -55,7 +55,7 @@ export default function ContactSection({ preselectedInterest = '' }) {
           eyebrow="Visit & Connect"
           title="START YOUR"
           highlight="TRANSFORMATION"
-          subtitle="Book a studio tour, enquire about memberships, or schedule your baseline InBody scan. Update placeholder contact details in studioData.js."
+          subtitle="Book a studio tour, enquire about memberships, or schedule your baseline InBody scan."
         />
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -92,13 +92,13 @@ export default function ContactSection({ preselectedInterest = '' }) {
 
               <div className="flex items-start gap-3.5">
                 <Mail className="h-5 w-5 text-kiaan-gold shrink-0 mt-1" />
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-heading uppercase tracking-[0.2em] text-kiaan-gold">
                     Email
                   </p>
                   <a
                     href={`mailto:${CONTACT_INFO.email}`}
-                    className="mt-1 block text-sm text-kiaan-ivory hover:text-kiaan-gold transition-colors"
+                    className="mt-1 block break-all text-sm text-kiaan-ivory hover:text-kiaan-gold transition-colors"
                   >
                     {CONTACT_INFO.email}
                   </a>
@@ -169,7 +169,7 @@ export default function ContactSection({ preselectedInterest = '' }) {
 
           {/* Right Enquiry Form */}
           <Reveal delay={0.12} className="lg:col-span-7">
-            <div className="kiaan-card h-full rounded-sm p-6 sm:p-10">
+            <div className="kiaan-card h-full rounded-sm p-5 sm:p-8 lg:p-10">
               <p className="text-xs font-heading uppercase tracking-[0.22em] text-kiaan-gold">
                 Studio Enquiry
               </p>
@@ -235,7 +235,7 @@ export default function ContactSection({ preselectedInterest = '' }) {
                       id="enquiry-phone"
                       label="Phone / WhatsApp *"
                       type="tel"
-                      placeholder="+91 ..."
+                      placeholder="Enter your phone number"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       required

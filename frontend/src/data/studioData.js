@@ -508,13 +508,15 @@ export const TESTIMONIALS = [
   },
 ];
 
-// Editable contact details — update placeholders with verified studio details
+// Verified studio contact details
 export const CONTACT_INFO = {
-  addressLine1: 'KIAAN FITNESS STUDIO (Update Street Address)',
-  addressLine2: 'City, State, PIN Code — Replace with exact studio location',
-  phoneDisplay: '+91 90000 00000 (Placeholder)',
-  phoneHref: 'tel:+919000000000',
-  whatsappNumber: '919000000000',
+  addressLine1:
+    '40, 100 Feet Rd, Above Union Bank of India, Muniswami Reddy Layout',
+  addressLine2:
+    'Balaji Layout, Subaiya Reddy Layout, Banaswadi, Bengaluru, Karnataka – 560043',
+  phoneDisplay: '09538528777',
+  phoneHref: 'tel:09538528777',
+  whatsappNumber: '919538528777',
   whatsappMessage:
     'Hello KIAAN Fitness Studio, I would like to enquire about membership plans and a studio visit.',
   email: 'info@kiaanfitnessstudio.com',
@@ -523,8 +525,9 @@ export const CONTACT_INFO = {
     { day: 'Sunday', time: '7:00 AM – 1:00 PM (Editable)' },
   ],
   mapsDirectionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=KIAAN+Fitness+Studio',
-  mapsEmbedQuery: 'KIAAN+Fitness+Studio',
+    'https://www.google.com/maps/search/?api=1&query=40,+100+Feet+Rd,+Above+Union+Bank+of+India,+Muniswami+Reddy+Layout,+Balaji+Layout,+Subaiya+Reddy+Layout,+Banaswadi,+Bengaluru,+Karnataka+560043',
+  mapsEmbedQuery:
+    '40,+100+Feet+Rd,+Above+Union+Bank+of+India,+Muniswami+Reddy+Layout,+Balaji+Layout,+Subaiya+Reddy+Layout,+Banaswadi,+Bengaluru,+Karnataka+560043',
   socials: [
     { label: 'Instagram', href: '#contact' },
     { label: 'YouTube', href: '#contact' },

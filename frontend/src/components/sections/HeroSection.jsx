@@ -4,6 +4,19 @@ import { ArrowDown, ArrowRight, Play } from 'lucide-react';
 import { BRAND, HERO_MEDIA, STUDIO_METRICS } from '../../data/studioData';
 import Button from '../common/Button';
 
+const MARQUEE_ITEMS = [
+  'STRENGTH',
+  'CARDIO',
+  'HYPERTROPHY',
+  'DISCIPLINE',
+  'FUNCTIONAL',
+  'INBODY',
+  'WEIGHT LOSS',
+  'PERFORMANCE',
+  'ENDURANCE',
+  'TRANSFORMATION',
+];
+
 function AnimatedCounter({ value, suffix = '' }) {
   const [count, setCount] = useState(0);
 
@@ -99,7 +112,7 @@ export default function HeroSection({ onJoinClick }) {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.14, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3 sm:mt-4 font-display text-3xl sm:text-5xl lg:text-[clamp(2.5rem,5.4vh,3.6rem)] leading-[0.96] tracking-[0.03em] text-kiaan-ivory uppercase"
+            className="mt-3 sm:mt-4 font-display text-[2rem] sm:text-5xl lg:text-[clamp(2.5rem,5.4vh,3.6rem)] leading-[0.96] tracking-[0.03em] text-kiaan-ivory uppercase"
           >
             BUILT THROUGH{' '}
             <span className="text-discipline-glass">DISCIPLINE.</span>
@@ -181,13 +194,13 @@ export default function HeroSection({ onJoinClick }) {
       {/* Bottom Metrics Bar & Scroll Cue */}
       <div className="relative z-10 border-t border-kiaan-gold-dark/35 bg-kiaan-black/85 backdrop-blur-md">
         <div className="mx-auto flex w-full flex-col lg:flex-row lg:items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 xl:px-12 py-3 sm:py-3.5">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 flex-1">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 flex-1">
             {STUDIO_METRICS.map((item) => (
-              <div key={item.id} className="border-l border-kiaan-gold-dark/50 pl-3">
+              <div key={item.id} className="min-w-0 border-l border-kiaan-gold-dark/50 pl-2.5 sm:pl-3">
                 <p className="font-display text-xl sm:text-2xl tracking-wider text-kiaan-gold leading-none">
                   <AnimatedCounter value={item.value} suffix={item.suffix} />
                 </p>
-                <p className="mt-1 text-[11px] font-heading uppercase tracking-[0.14em] text-kiaan-ivory">
+                <p className="mt-1 text-[10px] sm:text-[11px] font-heading uppercase tracking-[0.12em] sm:tracking-[0.14em] text-kiaan-ivory">
                   {item.label}
                 </p>
                 <p className="mt-0.5 text-[10px] text-kiaan-silver hidden xl:block line-clamp-1">
@@ -211,6 +224,55 @@ export default function HeroSection({ onJoinClick }) {
               <ArrowDown className="h-4 w-4" />
             </motion.span>
           </button>
+        </div>
+
+        {/* Continuous Horizontal Marquee Ticker Strip (matching reference animation) */}
+        <div
+          aria-label="KIAAN Fitness Studio training disciplines"
+          className="border-t border-kiaan-gold-dark/30 bg-kiaan-black/90 py-2 overflow-hidden"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+            maskImage:
+              'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+          }}
+        >
+          <div className="kiaan-marquee-track items-center">
+            {[0, 1].map((dup) => (
+              <div
+                key={dup}
+                aria-hidden={dup === 1}
+                className="flex items-center gap-5 sm:gap-7 pr-5 sm:pr-7 shrink-0"
+              >
+                {MARQUEE_ITEMS.map((word, idx) => {
+                  const isSolid = idx % 2 === 1;
+                  const isSolidDot = idx % 2 === 1;
+                  return (
+                    <div
+                      key={`${dup}-${word}`}
+                      className="flex items-center gap-5 sm:gap-7 shrink-0"
+                    >
+                      <span
+                        className={`font-display text-lg sm:text-xl tracking-[0.14em] uppercase select-none ${
+                          isSolid ? 'text-kiaan-gold' : 'kiaan-marquee-outline'
+                        }`}
+                      >
+                        {word}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                          isSolidDot
+                            ? 'bg-kiaan-gold'
+                            : 'border border-kiaan-gold/75 bg-transparent'
+                        }`}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

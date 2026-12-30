@@ -65,13 +65,34 @@ export default function ProgramsSection({ onSelectProgram }) {
     setActiveIndex((prev) => (prev + 1) % PROGRAMS.length);
   };
 
+  const sectionHeading = (
+    <>
+      <div className="mb-3 inline-flex items-center gap-3">
+        <span className="h-[1px] w-8 bg-kiaan-gold" />
+        <span className="text-xs font-heading uppercase tracking-[0.28em] text-kiaan-gold">
+          Training Disciplines · 0{activeIndex + 1} / 0{PROGRAMS.length}
+        </span>
+      </div>
+
+      <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl leading-[1.02] tracking-[0.04em] text-kiaan-ivory uppercase">
+        WHERE{' '}
+        <span className="text-gold-metallic">PROGRAMS</span>
+        <br />
+        FORGE STRENGTH
+      </h2>
+    </>
+  );
+
   return (
     <section
       id="programs"
-      className="relative py-20 lg:py-28 bg-kiaan-charcoal/40 border-y border-kiaan-gold-dark/25 overflow-hidden"
+      className="relative py-14 lg:py-20 bg-kiaan-charcoal/40 border-y border-kiaan-gold-dark/25 overflow-hidden"
     >
       <div className="mx-auto w-full px-4 sm:px-6 lg:px-10 xl:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Mobile & Tablet Heading above the Image Card */}
+        <Reveal className="lg:hidden mb-6">{sectionHeading}</Reveal>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* LEFT COLUMN: Horizontal Auto-Scrolling Carousel with Gold Pill + Dot Indicators */}
           <Reveal className="lg:col-span-6">
             <div className="relative h-[250px] sm:h-[400px] lg:h-[520px] w-full overflow-hidden rounded-xl border border-kiaan-gold-dark/45 bg-kiaan-black shadow-card-dark group">
@@ -136,24 +157,10 @@ export default function ProgramsSection({ onSelectProgram }) {
 
           {/* RIGHT COLUMN: Bold Editorial Heading + Active Program Copy + Gold Icon Feature List */}
           <div className="lg:col-span-6">
-            <Reveal>
-              <div className="mb-3 inline-flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-kiaan-gold" />
-                <span className="text-xs font-heading uppercase tracking-[0.28em] text-kiaan-gold">
-                  Training Disciplines · 0{activeIndex + 1} / 0{PROGRAMS.length}
-                </span>
-              </div>
-
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl leading-[1.02] tracking-[0.04em] text-kiaan-ivory uppercase">
-                WHERE{' '}
-                <span className="text-gold-metallic">PROGRAMS</span>
-                <br />
-                FORGE STRENGTH
-              </h2>
-            </Reveal>
+            <Reveal className="hidden lg:block">{sectionHeading}</Reveal>
 
             {/* Active Program Details synced with Carousel */}
-            <div className="mt-5 min-h-[140px] border-l-2 border-kiaan-gold/70 pl-4 sm:pl-5">
+            <div className="lg:mt-5 min-h-[140px] border-l-2 border-kiaan-gold/70 pl-4 sm:pl-5">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
